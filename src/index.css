@@ -1,0 +1,8 @@
+html {
+  min-width: 320px;
+}
+button,
+a,
+input {
+  font: inherit;
+}

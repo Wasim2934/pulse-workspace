@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@theme {
+  --color-ink: #17231f;
+  --color-paper: #f6f5ef;
+  --color-mint: #c6f36b;
+  --color-coral: #f05f4f;
+}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "Manrope", sans-serif;
+  }
+}
+@layer components {
+  .auth-shell {
+    @apply grid min-h-screen lg:grid-cols-[minmax(380px,0.86fr)_1.14fr];
+  }
+  .auth-panel {
+    @apply px-7 py-8 sm:px-14 lg:px-[10vw] lg:py-12;
+  }
+  .auth-art {
+    background: #273a32;
+    @apply relative hidden overflow-hidden lg:block;
+    background-image:
+      radial-gradient(
+        circle at 75% 22%,
+        rgba(198, 243, 107, 0.2),
+        transparent 22%
+      ),
+      linear-gradient(145deg, #20332c 0%, #496d5b 100%);
+  }
+  .auth-art:after {
+    content: "";
+    @apply absolute -bottom-1/4 -left-1/4 h-[80%] w-[110%] rounded-[50%] border border-mint/25;
+    transform: rotate(-18deg);
+  }
+  .brand-mark {
+    @apply flex items-center gap-2 text-sm font-extrabold tracking-tight;
+  }
+  .brand-mark span {
+    @apply grid h-7 w-7 place-items-center rounded-full bg-coral text-white;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[.16em] text-ink/45;
+  }
+  .display-title {
+    @apply text-5xl font-extrabold leading-[1.05] tracking-[-.04em] sm:text-6xl;
+  }
+  .field-input {
+    @apply h-12 w-full rounded-lg border border-ink/15 bg-white/60 px-4 text-sm outline-none transition focus:border-ink focus:bg-white;
+  }
+  .primary-button {
+    @apply inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-ink px-5 text-sm font-bold text-paper transition hover:bg-coral disabled:cursor-wait disabled:opacity-60;
+  }
+  .art-copy {
+    @apply absolute left-16 top-1/4 z-10 text-6xl font-medium leading-[1.02] tracking-[-.05em] text-paper;
+  }
+  .art-copy strong {
+    @apply text-mint;
+  }
+  .orbit-card {
+    @apply absolute bottom-20 right-16 z-10 flex items-center gap-3 rounded-xl bg-paper px-5 py-4 text-sm font-bold shadow-2xl;
+  }
+  .orbit-card b {
+    @apply ml-6 font-mono text-coral;
+  }
+  .status-dot {
+    @apply h-2.5 w-2.5 rounded-full bg-coral;
+  }
+  .dashboard-shell {
+    @apply min-h-screen;
+    background-image: linear-gradient(
+      120deg,
+      rgba(198, 243, 107, 0.11),
+      transparent 30%
+    );
+  }
+  .topbar {
+    @apply flex h-20 items-center justify-between border-b border-ink/10 px-6 sm:px-10 lg:px-16;
+  }
+  .topbar-right {
+    @apply flex items-center gap-3;
+  }
+  .avatar {
+    @apply grid h-9 w-9 place-items-center rounded-full bg-coral text-sm font-bold text-white;
+  }
+  .icon-button {
+    @apply grid h-9 w-9 place-items-center rounded-lg border border-ink/15 bg-white/60 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-30;
+  }
+  .dashboard-content {
+    @apply mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-16;
+  }
+  .page-title {
+    @apply mt-3 text-4xl font-extrabold tracking-[-.04em] sm:text-5xl;
+  }
+  .metric-chip {
+    @apply flex items-center gap-2 self-start rounded-full border border-mint bg-mint/40 px-4 py-2 text-xs font-semibold;
+  }
+  .metric-chip b {
+    @apply ml-1 text-emerald-800;
+  }
+  .stats-grid {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+  .stat-card {
+    @apply rounded-xl border border-ink/10 bg-white/55 p-6;
+  }
+  .stat-card.accent {
+    @apply bg-ink text-paper;
+  }
+  .stat-card p {
+    @apply text-sm text-current opacity-55;
+  }
+  .stat-card strong {
+    @apply my-5 block text-4xl tracking-[-.06em];
+  }
+  .stat-card span {
+    @apply text-xs opacity-55;
+  }
+  .section-heading {
+    @apply mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end;
+  }
+  .section-heading h2 {
+    @apply mt-2 text-2xl font-extrabold tracking-[-.03em];
+  }
+  .search-box {
+    @apply flex h-11 items-center gap-2 rounded-lg border border-ink/15 bg-white/60 px-3 text-ink/50;
+  }
+  .search-box input {
+    @apply w-36 bg-transparent text-sm text-ink outline-none placeholder:text-ink/40 sm:w-48;
+  }
+  .product-table {
+    @apply overflow-hidden rounded-xl border border-ink/10 bg-white/50;
+  }
+  .product-row {
+    @apply flex items-center gap-4 border-b border-ink/10 px-4 py-4 last:border-0 sm:px-6;
+  }
+  .product-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-mint/50;
+  }
+  .product-row h3 {
+    @apply truncate text-sm font-bold;
+  }
+  .product-row p {
+    @apply mt-1 text-xs capitalize text-ink/45;
+  }
+  .signal {
+    @apply rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider;
+  }
+  .signal.healthy {
+    @apply bg-mint/60 text-emerald-900;
+  }
+  .signal.watch {
+    @apply bg-orange-100 text-orange-800;
+  }
+}
