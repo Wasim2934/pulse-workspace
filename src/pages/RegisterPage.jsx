@@ -36,7 +36,7 @@ export default function RegisterPage() {
           <input
             {...field("name", { required: "Name is required" })}
             className="field-input"
-            placeholder="Alex Morgan"
+            placeholder="Enter your name..."
           />
         </Field>
         <Field
@@ -48,7 +48,7 @@ export default function RegisterPage() {
             {...field("email", { required: "Email is required" })}
             className="field-input"
             type="email"
-            placeholder="you@company.com"
+            placeholder="example@company.com"
           />
         </Field>
         <Field
