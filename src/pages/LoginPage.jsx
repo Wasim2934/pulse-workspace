@@ -28,21 +28,21 @@ export default function LoginPage() {
       eyebrow="Welcome back"
       title="Your work, in focus."
       description="Sign in to your command center and pick up exactly where you left off."
-    >
+    > 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        <Field
+        <Field    
           label="Email address"
-          icon={<Mail size={17} />}
-          error={errors.email?.message}
+          icon={<Mail size={17} />} 
+          error={errors.email?.message} 
         >
-          <input
+          <input 
             {...field("email", { required: "Email is required" })}
             className="field-input"
             type="email"
             placeholder="example@company.com"
           />
         </Field>
-        <Field
+        <Field   
           label="Password"
           icon={<LockKeyhole size={17} />}
           error={errors.password?.message}
