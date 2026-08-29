@@ -5,9 +5,9 @@ import App from "./App.jsx";
 import { AppProviders } from "./app/providers.jsx";
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <AppProviders>
-      <App />
-    </AppProviders>
+  <StrictMode> 
+    <AppProviders> 
+      <App /> 
+    </AppProviders> 
   </StrictMode>,
 );
