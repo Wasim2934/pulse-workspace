@@ -22,7 +22,7 @@ const router = createBrowserRouter([
   },
   { path: "*", element: <NotFoundPage /> },
 ]);
-
+  
 function App() {
   return (
     <Suspense
