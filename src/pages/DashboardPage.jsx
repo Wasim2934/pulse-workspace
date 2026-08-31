@@ -32,7 +32,7 @@ export default function DashboardPage() {
     queryKey: ["product-categories"],
     queryFn: fetchCategories,
     staleTime: 300_000,
-  });
+  });        
   const { data, isLoading, isError, isFetching } = useQuery({
     queryKey: ["products", category, page],
     queryFn: () => fetchProducts(page, category),
